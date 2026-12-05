@@ -87,19 +87,32 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(package['id'],root)
                     ET.fromstring(z.read(root+'/resources/settings.xml'))
                     self.assertIn(root+'/LICENSE.txt',z.namelist())
-        self.assertEqual(count,len(CATALOG['fixes'])+4)  # combined + repairs + organiser + viewer + repository
+        self.assertEqual(count,len(CATALOG['fixes'])+5)  # toolkit + repairs + AllDebrid bundle + organiser + viewer + repository
 
     def test_repository_index_and_all_download_checksums(self):
         xml=self.outputs['repository/addons.xml']
         self.assertEqual(self.outputs['repository/addons.xml.md5'].decode().strip(),hashlib.md5(xml).hexdigest())
         root=ET.fromstring(xml)
-        self.assertEqual(len(root.findall('addon')),len(CATALOG['fixes'])+3)
+        self.assertEqual(len(root.findall('addon')),len(CATALOG['fixes'])+4)
         manifest=json.loads(self.outputs['repository/manifest.json'])
         for package in manifest['packages']:
             raw=self.outputs[package['path']]
             digest=hashlib.sha256(raw).hexdigest()
             self.assertEqual(package['sha256'],digest)
             self.assertEqual(self.outputs[package['path']+'.sha256'].decode().strip(),digest)
+
+    def test_alldebrid_bundle_selects_only_its_repairs_and_supports_python38_syntax(self):
+        addon=self.build.BASE_ID+'.alldebrid'
+        path='repository/'+addon+'/'+addon+'-'+self.build.VERSION+'.zip'
+        with zipfile.ZipFile(io.BytesIO(self.outputs[path])) as z:
+            package=json.loads(z.read(addon+'/package.json'))
+            self.assertEqual(set(package['fixes']),{'alldebrid_umbrella','alldebrid_redlight','alldebrid_fenlight'})
+            manifest=ET.fromstring(z.read(addon+'/addon.xml'))
+            self.assertEqual(manifest.find("requires/import[@addon='xbmc.python']").get('version'),'3.0.0')
+            self.assertIn('Scan repairs',z.read(addon+'/README.txt').decode())
+            for name in z.namelist():
+                if name.endswith('.py'):
+                    ast.parse(z.read(name).decode('utf-8'),feature_version=(3,8))
 
     def test_build_is_reproducible(self):
         self.assertEqual(self.outputs,self.build.outputs())

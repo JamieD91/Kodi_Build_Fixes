@@ -34,6 +34,9 @@ directly from the public GitHub repository's `main` branch.
 
 ## Included repairs
 
+- AllDebrid signed download URL compatibility in recognised Umbrella, Red Light
+  and Fen Light versions. File types are validated against the API filename;
+  opaque CDN URLs are not required to contain a video filename extension.
 - Trakt calendar episode playback, including the extracted Trakt Sync module.
 - TMDb Helper callbacks arriving after playback stopped.
 - AutoWidget playback timing, seek accounting and empty refresh paths.
@@ -164,6 +167,36 @@ Toolkit 0.1.4 adds the Red Light identification repair. A title-generated slug
 can refer to another show (for example `cia` instead of `cia-2026`), causing
 Trakt to reject a scrobble. The repair changes only that known assignment in
 the playback properties; other metadata and playback behavior are preserved.
+
+## Shareable AllDebrid playback repair
+
+For this issue alone, install **Jamie Fix - AllDebrid playback links** rather
+than the full repair toolkit. Its ZIP is
+`repository/script.jamied91.buildfixes.alldebrid/script.jamied91.buildfixes.alldebrid-0.1.5.zip`.
+It contains only the repair program and public source rules: no account tokens,
+personal settings, device addresses or media playlists.
+
+1. Choose **Add-ons → Install from ZIP file** and select that ZIP.
+2. Open it under **Program add-ons**, then choose **Scan repairs**.
+3. Choose **Apply all compatible repairs**, then restart Kodi and test playback.
+4. Use **Undo / recover a repair** if needed. It preserves later upstream updates.
+
+The three repairs detect installed add-on code, so Xenon, Crew/Xonfluence and
+other build names do not decide compatibility. Supported code is backed up,
+patched and read back; missing add-ons and unfamiliar implementations are
+reported separately. The exact initial PC/TV helper repair is recognised as
+already fixed. Installing this program does not apply repairs automatically.
+
+Requires a Python 3 Kodi installation (Kodi 19 or newer). Packaged code is syntax
+checked for Python 3.8. Playback was verified on **Windows Kodi 21.3** and
+**Android TV Kodi 22 RC2**; Kodi 19/20 were not natively tested. Kodi 18/Python 2
+is unsupported. Different add-ons may require separate repairs; this package
+does not promise to fix every debrid resolver or a provider outage.
+
+Add-on updates can overwrite local repairs. Reopen this program to scan and
+reapply a compatible repair. The original files stay in this repair add-on's
+userdata folder. It does not change credentials or account history, and undo
+does not replace a newer add-on version with an older backed-up file.
 
 ## Build and test
 

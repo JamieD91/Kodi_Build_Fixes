@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.4",
+  "version": "0.1.5",
   "repository": "https://github.com/JamieD91/Kodi_Build_Fixes",
   "fixes": [
     {
@@ -462,6 +462,33 @@
         }
       ],
       "description": "Keep real media database IDs and remove the title-generated Trakt slug that can identify a different show and cause HTTP 404 scrobble failures."
+    },
+    {
+      "id": "alldebrid_umbrella",
+      "title": "AllDebrid signed playback URLs - Umbrella",
+      "addons": [
+        "plugin.video.umbrella"
+      ],
+      "special": "alldebrid_urls",
+      "description": "Accept verified AllDebrid signed download URLs using the API video filename; preserve other URL checks. Recognised code only, with backups and guarded undo."
+    },
+    {
+      "id": "alldebrid_redlight",
+      "title": "AllDebrid signed playback URLs - Red Light",
+      "addons": [
+        "plugin.video.redlight"
+      ],
+      "special": "alldebrid_urls",
+      "description": "Accept verified AllDebrid signed download URLs using the API video filename; preserve other URL checks. Recognised code only, with backups and guarded undo."
+    },
+    {
+      "id": "alldebrid_fenlight",
+      "title": "AllDebrid signed playback URLs - Fen Light",
+      "addons": [
+        "plugin.video.fenlight"
+      ],
+      "special": "alldebrid_urls",
+      "description": "Accept verified AllDebrid signed download URLs using the API video filename; preserve other URL checks. Recognised code only, with backups and guarded undo."
     }
   ]
 }

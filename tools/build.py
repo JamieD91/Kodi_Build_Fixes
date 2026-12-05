@@ -95,6 +95,10 @@ def outputs():
                'Manually inspect and reapply the supported Kodi build repairs. Includes backups, guarded undo, structure checks and restart cleanup.')]
     for fix in CATALOG['fixes']:
         packages.append((BASE_ID+'.'+fix['id'],'Jamie Fix - '+fix['title'],[fix['id']],fix['description']))
+    packages.append((BASE_ID+'.alldebrid','Jamie Fix - AllDebrid playback links',
+                     ['alldebrid_umbrella','alldebrid_redlight','alldebrid_fenlight'],
+                     'Repair recognised AllDebrid signed URL checks in Umbrella, Red Light and Fen Light. '
+                     'Manual scan/apply, original-file backups and guarded undo. No accounts or credentials included.'))
     package_info=[]
     for addon_id,name,selected,description in packages:
         own=dict(files)
@@ -102,6 +106,23 @@ def outputs():
         own['addon.xml']=xml_bytes(root)
         own['resources/settings.xml']=settings()
         own['package.json']=json.dumps({'id':addon_id,'version':VERSION,'fixes':selected},indent=2).encode()
+        if addon_id == BASE_ID+'.alldebrid':
+            own['README.txt']=(
+                'ALLDEBRID PLAYBACK LINK REPAIR\n\n'
+                'Install this ZIP in Kodi using Add-ons / Install from ZIP file.\n'
+                'Open Program add-ons / Jamie Fix - AllDebrid playback links.\n'
+                'Choose Scan repairs, then Apply all compatible repairs. Restart Kodi before testing.\n\n'
+                'Supports recognised Red Light, Umbrella and Fen Light code. It fixes filename-extension\n'
+                'checks that reject signed AllDebrid download URLs; the API video filename is still validated.\n'
+                'Build names and upper add-on version numbers do not decide compatibility. Unknown code is skipped.\n'
+                'Your existing account must already be authorised. No accounts, keys, sources or credentials are included.\n\n'
+                'Requires a Python 3 Kodi installation (Kodi 19 or later). Syntax checked for Python 3.8.\n'
+                'Playback verified on Windows Kodi 21.3 and Android TV Kodi 22 RC2. Kodi 19/20 were not natively tested.\n'
+                'Kodi 18 / Python 2 is not supported.\n\n'
+                'Installing/updating this repair add-on does not automatically patch other add-ons.\n'
+                'Original files are backed up locally. Undo / recover refuses to overwrite later add-on updates.\n'
+                'Upstream add-on updates can overwrite a repair: scan and apply again when needed.\n'
+            ).encode('utf-8')
         data=zip_bytes(own,addon_id)
         relative='repository/'+addon_id+'/'+addon_id+'-'+VERSION+'.zip'
         digest=hashlib.sha256(data).hexdigest()
@@ -164,7 +185,9 @@ def outputs():
     result['repository/manifest.json']=json.dumps({'schema':1,'version':VERSION,'packages':package_info},indent=2).encode()+b'\n'
     links=[('Install this first: repository ZIP',repo_name),
            ('Combined repair toolkit ZIP',package_info[0]['path'])]
-    links.extend((next(f['title'] for f in CATALOG['fixes'] if f['id']==p['fixes'][0]),p['path']) for p in package_info[1:] if p['fixes'])
+    links.extend((('AllDebrid playback links - supported add-ons' if len(p['fixes'])>1 else
+                   next(f['title'] for f in CATALOG['fixes'] if f['id']==p['fixes'][0])),p['path'])
+                 for p in package_info[1:] if p['fixes'])
     links.append(('Player Menu Organiser',order_path))
     links.append(('Kodi Storage Viewer',storage_path))
     page='<!doctype html><html lang="en"><meta charset="utf-8"><title>Jamie Build Fixes</title><h1>Jamie Build Fixes</h1><p>Install the repository ZIP, then choose the toolkit or an individual repair under Program add-ons.</p><table>\n'

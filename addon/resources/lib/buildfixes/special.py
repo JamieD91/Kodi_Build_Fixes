@@ -163,6 +163,10 @@ def weather_is_fixed(engine):
 
 def inspect_special(engine, plan, recipe):
     name = recipe.get('special')
+    if name == 'alldebrid_urls':
+        from buildfixes.alldebrid_urls import inspect
+        inspect(engine, plan, recipe)
+        return True
     if name == 'calendar':
         calendar(engine, plan)
         return True
